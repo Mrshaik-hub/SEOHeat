@@ -256,7 +256,7 @@ public class AccountDetailsPage {
                     DataManager.getString("mediumUrl") // Medium profile URL
             );
 
-            int repeatCount = 40;
+            int repeatCount = 13;
             Random random = new Random();
 
             List<Dimension> screenSizes = Arrays.asList(
@@ -291,27 +291,19 @@ public class AccountDetailsPage {
 
                             JavascriptExecutor js = (JavascriptExecutor) driver;
                             int scrollSteps = 3;
+                            Thread.sleep(1000 + random.nextInt(5000));
                             for (int j = 0; j < scrollSteps; j++) {
                                 int y = (j + 1) * (int) (driver.manage().window().getSize().getHeight() * 0.5);
                                 js.executeScript("window.scrollTo(0, arguments[0]);", y);
                                 Thread.sleep(1000 + random.nextInt(500));
                             }
 
-                            // Optionally click a random visible link
-//                            List<WebElement> links = driver.findElements(By.xpath("//a[string-length(@href) > 5]"));
-//                            if (!links.isEmpty()) {
-//                                WebElement randomLink = links.get(random.nextInt(links.size()));
-//                                js.executeScript("arguments[0].scrollIntoView({block: 'center'});", randomLink);
-//                                Thread.sleep(500);
-//                                try {
-//                                    randomLink.click();
-//                                    driver.navigate().back();
-//                                } catch (Exception ignored) {}
-//                            }
                         }
+                        //wait between 2 to 5 minutes
+                        int normalWait = (2 * 60 * 1000) + random.nextInt(3 * 60 * 1000);
+                        Thread.sleep(normalWait);
 
-                        // Wait 5–10 seconds
-                        Thread.sleep(5000 + random.nextInt(5000));
+
 
                     } catch (Exception e) {
                         logger.warn("Failed during visit/click for: " + url + " | " + e.getMessage());
